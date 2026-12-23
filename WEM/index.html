@@ -185,20 +185,24 @@
     }
 
     .publication-venue {
-      display: flex;
-      justify-content: center;
+      margin-top: 0.85rem;
+      margin-bottom: 0.15rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--wem-accent-strong);
     }
 
-    .venue-badge {
-      display: inline-block;
-      padding: 0.35rem 1rem;
-      border-radius: 999px;
-      background: var(--wem-accent-soft);
+    .tldr-text {
+      max-width: 880px;
+      margin: 0 auto 1.25rem;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--wem-text);
+    }
+
+    .tldr-text strong {
       color: var(--wem-accent-strong);
-      border: 1px solid rgba(79, 99, 198, 0.28);
-      font-weight: 700;
-      font-size: 1.02rem;
-      letter-spacing: 0.01em;
     }
 
     .intro-video-wrapper {
@@ -541,10 +545,6 @@
                 World-Ego Modeling for Embodied Video Generation in Long-Horizon Navigation-Manipulation Tasks
               </h1>
 
-              <div class="publication-venue mt-3">
-                <span class="venue-badge">Accepted to ICLR 2027</span>
-              </div>
-
               <div class="is-size-5 publication-authors mt-4">
                 <span class="author-block">Zuyao Lin<sup>1,2,3</sup></span>
                 <span class="author-block">Jianhui Zhang<sup>3,4</sup></span>
@@ -564,6 +564,8 @@
                 <br>
                 <span class="author-block"><sup>✉</sup>Corresponding author</span>
               </div>
+
+              <div class="publication-venue">ICLR 2027</div>
 
               <div class="column has-text-centered">
                 <div class="publication-links">
@@ -611,13 +613,13 @@
     <!-- Teaser -->
     <section class="hero teaser">
       <div class="container is-max-desktop"><div class="hero-body">
+        <p class="tldr-text has-text-centered"><strong>TL;DR:</strong> WEM separates embodied video generation into <strong>world</strong> and <strong>ego</strong> components, achieving consistent scenes and accurate instruction following in long-horizon navigation-manipulation tasks.</p>
         <div class="intro-video-wrapper">
           <video id="wem-overview-video" controls playsinline preload="metadata" poster="static/images/teaser.png">
             <source src="static/videos/wem_teaser1.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
-        <h2 class="subtitle has-text-centered mt-4">Project overview video: separate the <strong>world</strong> and the <strong>ego</strong> for consistent scenes and accurate instruction following in long-horizon navigation-manipulation tasks.</h2>
         <div class="mt-5">
           <a href="static/images/teaser.png" target="_blank" rel="noopener" aria-label="Open the teaser figure at full resolution"><img src="static/images/teaser.png" id="teaser" alt="World-ego decomposition for consistent scenes and instruction-aligned interactions across navigation and manipulation"></a>
         </div>
@@ -685,7 +687,7 @@
           <p>HTEWorld provides <strong>122K training clips with over 4.5M frames</strong> and <strong>300 multi-turn evaluation trajectories covering over 2K instructions</strong>. Clips contain 37 frames at 16 FPS and 480 × 480 resolution. The primary evaluation uses WorldArena’s 16 metrics and EWMScore.</p>
         </div>
         <figure class="mt-5 paper-figure">
-          <a href="static/images/dataset.png" target="_blank" rel="noopener" aria-label="Open the dataset figure at full resolution"><img src="static/images/dataset.png" alt="HTEWorld statistics: annotation vocabulary, dataset composition, and instruction-round distribution across evaluation trajectories" loading="lazy"></a>
+          <a href="static/images/dataset.png?v=20261223" target="_blank" rel="noopener" aria-label="Open the dataset figure at full resolution"><img src="static/images/dataset.png?v=20261223" alt="HTEWorld statistics: annotation vocabulary, dataset composition, and instruction-round distribution across evaluation trajectories" loading="lazy"></a>
           <figcaption class="mt-3 figure-caption"><strong>Statistics of HTEWorld.</strong> Left: word-frequency visualization of manipulation, navigation, object, and scene annotations. Middle: dataset composition and annotation statistics. Right: instruction-round distribution and navigation/manipulation proportions across evaluation trajectories.</figcaption>
         </figure>
       </div>
