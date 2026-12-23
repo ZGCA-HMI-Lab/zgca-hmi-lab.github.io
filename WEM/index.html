@@ -44,7 +44,7 @@
   <meta name="citation_author" content="Jingdong Wang">
   <meta name="citation_author" content="Xingyu Chen">
   <meta name="citation_publication_date" content="2026">
-  <meta name="citation_conference_title" content="arXiv">
+  <meta name="citation_conference_title" content="ICLR 2027">
   <meta name="citation_arxiv_id" content="2605.19957">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2605.19957">
 
@@ -114,7 +114,7 @@
   ],
   "publisher": {
     "@type": "Organization",
-    "name": "arXiv"
+    "name": "ICLR 2027"
   },
   "url": "https://zgca-hmi-lab.github.io/WEM/",
   "image": "https://zgca-hmi-lab.github.io/WEM/static/images/teaser.png",
@@ -127,7 +127,7 @@
     "Embodied World Models",
     "Video World Models"
   ],
-  "abstract": "Embodied video world models typically capture both scene evolution and the robot's behavior, which we refer to as the world and the ego, respectively. The world and the ego exhibit different underlying dynamics: world prediction relies primarily on visual history and emphasizes scene stability, whereas ego prediction relies more strongly on the current instruction and emphasizes accurate instruction following. Modeling both components within a single generation stream can entangle these different dependencies, making it difficult to specialize the prediction of either component. Consequently, it becomes difficult to simultaneously maintain scene consistency and accurate instruction following, particularly in long-horizon navigation-manipulation tasks. In this paper, we propose to decompose an embodied video into the world and the ego and disentangle their generation processes. Specifically, we define the world as the background and currently unmanipulated objects, and the ego as the robot and currently manipulated objects. Based on this definition, we develop the World-Ego Model (WEM), which combines a vision-language state predictor using role-conditioned attention (RCA) and asymmetric query budgets with a semantic-routed mixture-of-experts (SR-MoE) diffusion generator. To enable rigorous evaluation, we further construct HTEWorld, a dataset and benchmark for long-horizon embodied video generation with hybrid navigation-manipulation tasks, providing 125K training video clips comprising over 4.5M frames with fine-grained instructions, together with 300 multi-turn evaluation trajectories covering over 2K instructions. Extensive experiments show that WEM achieves state-of-the-art performance on HTEWorld while remaining competitive on existing manipulation-oriented evaluations.",
+  "abstract": "Embodied video world models typically capture both scene evolution and the robot's behavior, which we refer to as the world and the ego, respectively. The world and the ego exhibit different underlying dynamics: world prediction relies primarily on visual history and emphasizes scene stability, whereas ego prediction relies more strongly on the current instruction and emphasizes accurate instruction following. Modeling both components within a single generation stream can entangle these different dependencies, making it difficult to specialize the prediction of either component. Consequently, it becomes difficult to simultaneously maintain scene consistency and accurate instruction following, particularly in long-horizon navigation-manipulation tasks. In this paper, we propose to decompose an embodied video into the world and the ego and disentangle their generation processes. Specifically, we define the world as the background and currently unmanipulated objects, and the ego as the robot and currently manipulated objects. Based on this definition, we develop the World-Ego Model (WEM), which combines a vision-language state predictor using role-conditioned attention (RCA) and asymmetric query budgets with a semantic-routed mixture-of-experts (SR-MoE) diffusion generator. To enable rigorous evaluation, we further construct HTEWorld, a dataset and benchmark for long-horizon embodied video generation with hybrid navigation-manipulation tasks, providing 122K training video clips comprising over 4.5M frames with fine-grained instructions, together with 300 multi-turn evaluation trajectories covering over 2K instructions. Extensive experiments show that WEM achieves state-of-the-art performance on HTEWorld while remaining competitive on existing manipulation-oriented evaluations.",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
 }
@@ -182,6 +182,37 @@
     .publication-authors sup {
       font-size: 0.68em;
       line-height: 0;
+    }
+
+    .publication-venue {
+      display: flex;
+      justify-content: center;
+    }
+
+    .venue-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: var(--wem-accent-soft);
+      color: var(--wem-accent-strong);
+      border: 1px solid rgba(79, 99, 198, 0.28);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+    }
+
+    .intro-video-wrapper {
+      border: 1px solid var(--wem-line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .intro-video-wrapper video {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .tag-world {
@@ -510,6 +541,10 @@
                 World-Ego Modeling for Embodied Video Generation in Long-Horizon Navigation-Manipulation Tasks
               </h1>
 
+              <div class="publication-venue mt-3">
+                <span class="venue-badge">Accepted to ICLR 2027</span>
+              </div>
+
               <div class="is-size-5 publication-authors mt-4">
                 <span class="author-block">Zuyao Lin<sup>1,2,3</sup></span>
                 <span class="author-block">Jianhui Zhang<sup>3,4</sup></span>
@@ -576,8 +611,16 @@
     <!-- Teaser -->
     <section class="hero teaser">
       <div class="container is-max-desktop"><div class="hero-body">
-        <a href="static/images/teaser.png" target="_blank" rel="noopener" aria-label="Open the teaser figure at full resolution"><img src="static/images/teaser.png" id="teaser" alt="World-ego decomposition for consistent scenes and instruction-aligned interactions across navigation and manipulation"></a>
-        <h2 class="subtitle has-text-centered mt-4">Separate the <strong>world</strong> and the <strong>ego</strong> for consistent scenes and accurate instruction following in long-horizon navigation-manipulation tasks.</h2>
+        <div class="intro-video-wrapper">
+          <video id="wem-overview-video" controls playsinline preload="metadata" poster="static/images/teaser.png">
+            <source src="static/videos/wem_teaser1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <h2 class="subtitle has-text-centered mt-4">Project overview video: separate the <strong>world</strong> and the <strong>ego</strong> for consistent scenes and accurate instruction following in long-horizon navigation-manipulation tasks.</h2>
+        <div class="mt-5">
+          <a href="static/images/teaser.png" target="_blank" rel="noopener" aria-label="Open the teaser figure at full resolution"><img src="static/images/teaser.png" id="teaser" alt="World-ego decomposition for consistent scenes and instruction-aligned interactions across navigation and manipulation"></a>
+        </div>
       </div></div>
     </section>
 
@@ -585,7 +628,7 @@
     <section class="section hero is-light" id="abstract">
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered wem-section-title">Abstract</h2>
-        <div class="content has-text-justified"><p>Embodied video world models typically capture both scene evolution and the robot&#x27;s behavior, which we refer to as the world and the ego, respectively. The world and the ego exhibit different underlying dynamics: world prediction relies primarily on visual history and emphasizes scene stability, whereas ego prediction relies more strongly on the current instruction and emphasizes accurate instruction following. Modeling both components within a single generation stream can entangle these different dependencies, making it difficult to specialize the prediction of either component. Consequently, it becomes difficult to simultaneously maintain scene consistency and accurate instruction following, particularly in long-horizon navigation-manipulation tasks. In this paper, we propose to decompose an embodied video into the world and the ego and disentangle their generation processes. Specifically, we define the world as the background and currently unmanipulated objects, and the ego as the robot and currently manipulated objects. Based on this definition, we develop the World-Ego Model (WEM), which combines a vision-language state predictor using role-conditioned attention (RCA) and asymmetric query budgets with a semantic-routed mixture-of-experts (SR-MoE) diffusion generator. To enable rigorous evaluation, we further construct HTEWorld, a dataset and benchmark for long-horizon embodied video generation with hybrid navigation-manipulation tasks, providing 125K training video clips comprising over 4.5M frames with fine-grained instructions, together with 300 multi-turn evaluation trajectories covering over 2K instructions. Extensive experiments show that WEM achieves state-of-the-art performance on HTEWorld while remaining competitive on existing manipulation-oriented evaluations.</p></div>
+        <div class="content has-text-justified"><p>Embodied video world models typically capture both scene evolution and the robot&#x27;s behavior, which we refer to as the world and the ego, respectively. The world and the ego exhibit different underlying dynamics: world prediction relies primarily on visual history and emphasizes scene stability, whereas ego prediction relies more strongly on the current instruction and emphasizes accurate instruction following. Modeling both components within a single generation stream can entangle these different dependencies, making it difficult to specialize the prediction of either component. Consequently, it becomes difficult to simultaneously maintain scene consistency and accurate instruction following, particularly in long-horizon navigation-manipulation tasks. In this paper, we propose to decompose an embodied video into the world and the ego and disentangle their generation processes. Specifically, we define the world as the background and currently unmanipulated objects, and the ego as the robot and currently manipulated objects. Based on this definition, we develop the World-Ego Model (WEM), which combines a vision-language state predictor using role-conditioned attention (RCA) and asymmetric query budgets with a semantic-routed mixture-of-experts (SR-MoE) diffusion generator. To enable rigorous evaluation, we further construct HTEWorld, a dataset and benchmark for long-horizon embodied video generation with hybrid navigation-manipulation tasks, providing 122K training video clips comprising over 4.5M frames with fine-grained instructions, together with 300 multi-turn evaluation trajectories covering over 2K instructions. Extensive experiments show that WEM achieves state-of-the-art performance on HTEWorld while remaining competitive on existing manipulation-oriented evaluations.</p></div>
       </div>
     </section>
 
@@ -607,7 +650,7 @@
           <article class="highlight-card">
             <span class="highlight-number">03</span>
             <h3>HTEWorld Benchmark</h3>
-            <p>We establish HTEWorld, which provides 125K training clips and 300 evaluation trajectories, as a dataset and benchmark for long-horizon embodied video generation in hybrid navigation-manipulation tasks. Experiments show that WEM achieves SOTA performance on HTEWorld while remaining competitive on existing manipulation-oriented evaluations.</p>
+            <p>We establish HTEWorld, which provides 122K training clips and 300 evaluation trajectories, as a dataset and benchmark for long-horizon embodied video generation in hybrid navigation-manipulation tasks. Experiments show that WEM achieves SOTA performance on HTEWorld while remaining competitive on existing manipulation-oriented evaluations.</p>
           </article>
         </div>
       </div>
@@ -639,7 +682,7 @@
         <h2 class="title is-3 has-text-centered">HTEWorld</h2>
         <div class="content">
           <p>The <strong>Hybrid-Task Embodied World Benchmark</strong> evaluates long-horizon video generation with interleaved navigation and manipulation. Built from teleoperated demonstrations released for the 2025 BEHAVIOR Challenge in BEHAVIOR-1K, it uses head-camera RGB observations from the Galaxea R1 Pro robot across ten household tasks. Five episodes per task are held out for evaluation.</p>
-          <p>HTEWorld provides <strong>125K training clips with over 4.5M frames</strong> and <strong>300 multi-turn evaluation trajectories covering over 2K instructions</strong>. Clips contain 37 frames at 16 FPS and 480 × 480 resolution. The primary evaluation uses WorldArena’s 16 metrics and EWMScore.</p>
+          <p>HTEWorld provides <strong>122K training clips with over 4.5M frames</strong> and <strong>300 multi-turn evaluation trajectories covering over 2K instructions</strong>. Clips contain 37 frames at 16 FPS and 480 × 480 resolution. The primary evaluation uses WorldArena’s 16 metrics and EWMScore.</p>
         </div>
         <figure class="mt-5 paper-figure">
           <a href="static/images/dataset.png" target="_blank" rel="noopener" aria-label="Open the dataset figure at full resolution"><img src="static/images/dataset.png" alt="HTEWorld statistics: annotation vocabulary, dataset composition, and instruction-round distribution across evaluation trajectories" loading="lazy"></a>
